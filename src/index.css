@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-charcoal-950 text-slate-300 font-body antialiased;
+    background-image:
+      radial-gradient(60rem 36rem at 50% -12%, rgba(79, 130, 245, 0.13), transparent 70%),
+      radial-gradient(40rem 30rem at 100% 8%, rgba(139, 123, 255, 0.07), transparent 70%),
+      radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: auto, auto, 28px 28px;
+    background-attachment: fixed, fixed, scroll;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+  ::selection {
+    @apply bg-accent-500/35 text-white;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent-400/60 ring-offset-2 ring-offset-charcoal-950;
+  }
+}
+
+/* ───────── Brand mark ───────── */
+.brand-mark {
+  @apply relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl text-white;
+  background: linear-gradient(140deg, #6b9bff 0%, #4f82f5 45%, #8b7bff 100%);
+  box-shadow: 0 6px 22px -6px rgba(79, 130, 245, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.brand-mark::after {
+  content: '';
+  @apply absolute inset-0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 55%);
+}
+.brand-mark-default { @apply h-10 w-10; }
+.brand-mark-compact { @apply h-8 w-8 rounded-lg; }
+.brand-mark-core { @apply relative z-10 flex items-center justify-center; }
+
+/* ───────── Reusable surfaces ───────── */
+.text-gradient {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(100deg, #ffffff 0%, #bcd2ff 38%, #8b7bff 100%);
+}
+.text-gradient-accent {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(100deg, #93b8ff 0%, #6b9bff 40%, #a99bff 100%);
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 78%);
+}
+
+.window {
+  @apply overflow-hidden rounded-2xl border border-white/10 bg-charcoal-900/90 shadow-window backdrop-blur-xl;
+}
+.window-bar {
+  @apply flex items-center gap-2 border-b border-white/[0.07] bg-white/[0.02] px-4 py-3;
+}
+.window-dot { @apply h-2.5 w-2.5 rounded-full bg-white/15; }
+
+.eyebrow {
+  @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-accent-300;
+}
+.eyebrow::before {
+  content: '';
+  @apply h-px w-6 bg-accent-400/60;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee, .animate-blink, .animate-pulse-slow { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+@layer components {
+  .glass-card {
+    @apply relative rounded-2xl border border-white/[0.08] bg-charcoal-850/80 shadow-card backdrop-blur-xl;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 42%);
+  }
+  .neon-border {
+    @apply border border-accent-500/40 shadow-glow-sm;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-300/60
+      transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:shadow-none;
+    background-image: linear-gradient(180deg, #6b9bff 0%, #4f82f5 55%, #3f6fe0 100%);
+    box-shadow: 0 8px 24px -8px rgba(79, 130, 245, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 32px -8px rgba(79, 130, 245, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-2.5
+      text-sm font-medium text-slate-200 hover:border-accent-400/40 hover:bg-white/[0.07]
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400/50 transition-all duration-200
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-error/40 bg-error/10 px-5 py-2.5
+      text-sm font-medium text-error hover:bg-error/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-error/50
+      transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-white/10 bg-charcoal-900 px-4 py-2.5 text-sm text-slate-200
+      placeholder:text-slate-500 focus:border-accent-500/60 focus:outline-none focus:ring-2 focus:ring-accent-500/30
+      transition-colors;
+  }
+  .table-base {
+    @apply w-full text-left text-sm;
+  }
+  .table-base thead {
+    @apply border-b border-white/10 text-xs uppercase tracking-wider text-slate-500;
+  }
+  .table-base th {
+    @apply px-4 py-3 font-medium;
+  }
+  .table-base td {
+    @apply border-b border-white/[0.06] px-4 py-3;
+  }
+  .section-heading {
+    @apply text-3xl font-bold tracking-tight text-white md:text-5xl;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+}
